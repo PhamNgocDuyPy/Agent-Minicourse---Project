@@ -1,0 +1,27 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SQLite Checkpoints & Local Runtime Artifacts
+data/checkpoints.sqlite*
+*.db-wal
+*.db-shm
+
+# OS & Course Resources
+.DS_Store
+Thumbs.db
+.learning_resources/

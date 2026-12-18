@@ -1,0 +1,122 @@
+[
+  {
+    "sku": "KC-KB-PRO75",
+    "name": "KeyCraft Pro 75",
+    "category": "keyboard",
+    "stock": 12,
+    "price_vnd": 2490000,
+    "warranty_months": 12,
+    "final_sale": false,
+    "specs": "Layout 75%, Gasket mount, Hot-swap 5-pin, Tri-mode Bluetooth/2.4GHz/USB-C, QMK/VIA"
+  },
+  {
+    "sku": "KC-KB-AIR65",
+    "name": "KeyCraft Air 65",
+    "category": "keyboard",
+    "stock": 5,
+    "price_vnd": 1990000,
+    "warranty_months": 12,
+    "final_sale": false,
+    "specs": "Layout 65%, Low-profile aluminum, Hot-swap, Bluetooth 5.1/2.4GHz"
+  },
+  {
+    "sku": "KC-KB-TKL87",
+    "name": "KeyCraft TKL 87 Classic",
+    "category": "keyboard",
+    "stock": 7,
+    "price_vnd": 2190000,
+    "warranty_months": 12,
+    "final_sale": false,
+    "specs": "Layout 80% TKL, CNC aluminum frame, Hot-swap 5-pin, USB-C wired + 2.4GHz"
+  },
+  {
+    "sku": "KC-KB-MINI60",
+    "name": "KeyCraft Mini 60 Wireless",
+    "category": "keyboard",
+    "stock": 14,
+    "price_vnd": 1690000,
+    "warranty_months": 12,
+    "final_sale": false,
+    "specs": "Layout 60% compact, PBT keycaps, Hot-swap 5-pin, Bluetooth/USB-C"
+  },
+  {
+    "sku": "KC-KC-MATCHA",
+    "name": "KeyCraft PBT Keycap Set - Matcha (FINAL-SALE)",
+    "category": "keycap",
+    "stock": 0,
+    "price_vnd": 490000,
+    "warranty_months": 0,
+    "final_sale": true,
+    "specs": "Cherry profile, Dye-sub PBT, 136 keys, hang xa kho FINAL-SALE"
+  },
+  {
+    "sku": "KC-KC-TOKYO",
+    "name": "KeyCraft PBT Keycap Set - Tokyo Night",
+    "category": "keycap",
+    "stock": 18,
+    "price_vnd": 720000,
+    "warranty_months": 0,
+    "final_sale": false,
+    "specs": "OEM/Cherry profile, Double-shot PBT, 142 keys"
+  },
+  {
+    "sku": "KC-SW-SILENT",
+    "name": "KeyCraft Silent Tactile Switch (Pack 35)",
+    "category": "switch",
+    "stock": 28,
+    "price_vnd": 390000,
+    "warranty_months": 6,
+    "final_sale": false,
+    "specs": "5-pin, 55g tactile bump, silicone dampeners for quiet office typing"
+  },
+  {
+    "sku": "KC-SW-LINEAR",
+    "name": "KeyCraft Linear Speed Switch (Pack 35)",
+    "category": "switch",
+    "stock": 34,
+    "price_vnd": 350000,
+    "warranty_months": 6,
+    "final_sale": false,
+    "specs": "5-pin, 45g factory-lubed linear switch for fast gaming"
+  },
+  {
+    "sku": "KC-SW-TACTILE",
+    "name": "KeyCraft Panda Tactile Switch (Pack 35)",
+    "category": "switch",
+    "stock": 21,
+    "price_vnd": 410000,
+    "warranty_months": 6,
+    "final_sale": false,
+    "specs": "5-pin, 62g pronounced tactile switch, POM stem"
+  },
+  {
+    "sku": "KC-AC-WRIST75",
+    "name": "KeyCraft Wrist Rest Walnut 75%",
+    "category": "accessory",
+    "stock": 9,
+    "price_vnd": 450000,
+    "warranty_months": 3,
+    "final_sale": false,
+    "specs": "American walnut wood, 325mm x 80mm, anti-slip silicone pads"
+  },
+  {
+    "sku": "KC-AC-CABLE01",
+    "name": "KeyCraft Coiled Aviator Cable - Obsidian",
+    "category": "accessory",
+    "stock": 15,
+    "price_vnd": 520000,
+    "warranty_months": 6,
+    "final_sale": false,
+    "specs": "USB-C to USB-A, GX16 aviator connector, double-sleeved paracord"
+  },
+  {
+    "sku": "KC-AC-DESKMAT",
+    "name": "KeyCraft Deskmat Topo Dark 900x400",
+    "category": "accessory",
+    "stock": 11,
+    "price_vnd": 380000,
+    "warranty_months": 3,
+    "final_sale": false,
+    "specs": "900x400x4mm, stitched edges, water-resistant micro-weave surface"
+  }
+]
