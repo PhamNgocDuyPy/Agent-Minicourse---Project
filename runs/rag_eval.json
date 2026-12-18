@@ -1,0 +1,178 @@
+{
+  "num_questions": 8,
+  "num_chunks": 33,
+  "metrics": {
+    "bm25": {
+      "recall_at_1_hits": 6,
+      "recall_at_1": 0.75,
+      "recall_at_3_hits": 8,
+      "recall_at_3": 1.0
+    },
+    "dense": {
+      "recall_at_1_hits": 2,
+      "recall_at_1": 0.25,
+      "recall_at_3_hits": 7,
+      "recall_at_3": 0.875
+    },
+    "hybrid": {
+      "recall_at_1_hits": 5,
+      "recall_at_1": 0.625,
+      "recall_at_3_hits": 8,
+      "recall_at_3": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "g01",
+      "gold_chunk": "warranty_policy#0",
+      "bm25": [
+        "warranty_policy#0",
+        "warranty_policy#1",
+        "faq_troubleshooting#3"
+      ],
+      "dense": [
+        "warranty_policy#0",
+        "switch_buying_guide#3",
+        "warranty_policy#1"
+      ],
+      "hybrid": [
+        "warranty_policy#0",
+        "warranty_policy#1",
+        "switch_buying_guide#3"
+      ]
+    },
+    {
+      "id": "g02",
+      "gold_chunk": "return_refund_policy#4",
+      "bm25": [
+        "return_refund_policy#3",
+        "return_refund_policy#4",
+        "return_refund_policy#0"
+      ],
+      "dense": [
+        "return_refund_policy#3",
+        "return_refund_policy#4",
+        "return_refund_policy#0"
+      ],
+      "hybrid": [
+        "return_refund_policy#3",
+        "return_refund_policy#4",
+        "return_refund_policy#0"
+      ]
+    },
+    {
+      "id": "g03",
+      "gold_chunk": "return_refund_policy#0",
+      "bm25": [
+        "return_refund_policy#0",
+        "shipping_policy#0",
+        "shipping_policy#1"
+      ],
+      "dense": [
+        "shipping_policy#0",
+        "return_refund_policy#0",
+        "payment_methods#4"
+      ],
+      "hybrid": [
+        "return_refund_policy#0",
+        "shipping_policy#0",
+        "payment_methods#4"
+      ]
+    },
+    {
+      "id": "g04",
+      "gold_chunk": "shipping_policy#2",
+      "bm25": [
+        "shipping_policy#2",
+        "shipping_policy#1",
+        "shipping_policy#3"
+      ],
+      "dense": [
+        "shipping_policy#1",
+        "shipping_policy#2",
+        "return_refund_policy#2"
+      ],
+      "hybrid": [
+        "shipping_policy#2",
+        "shipping_policy#1",
+        "return_refund_policy#2"
+      ]
+    },
+    {
+      "id": "g05",
+      "gold_chunk": "switch_buying_guide#2",
+      "bm25": [
+        "switch_buying_guide#1",
+        "switch_buying_guide#2",
+        "switch_buying_guide#0"
+      ],
+      "dense": [
+        "switch_buying_guide#1",
+        "switch_buying_guide#2",
+        "switch_buying_guide#0"
+      ],
+      "hybrid": [
+        "switch_buying_guide#1",
+        "switch_buying_guide#2",
+        "switch_buying_guide#0"
+      ]
+    },
+    {
+      "id": "g06",
+      "gold_chunk": "payment_methods#0",
+      "bm25": [
+        "payment_methods#0",
+        "payment_methods#1",
+        "payment_methods#2"
+      ],
+      "dense": [
+        "payment_methods#1",
+        "payment_methods#0",
+        "payment_methods#2"
+      ],
+      "hybrid": [
+        "payment_methods#0",
+        "payment_methods#1",
+        "payment_methods#2"
+      ]
+    },
+    {
+      "id": "g07",
+      "gold_chunk": "faq_troubleshooting#0",
+      "bm25": [
+        "faq_troubleshooting#0",
+        "warranty_policy#1",
+        "warranty_policy#2"
+      ],
+      "dense": [
+        "warranty_policy#2",
+        "switch_buying_guide#2",
+        "faq_troubleshooting#4"
+      ],
+      "hybrid": [
+        "warranty_policy#2",
+        "faq_troubleshooting#0",
+        "faq_troubleshooting#4"
+      ]
+    },
+    {
+      "id": "g08",
+      "gold_chunk": "loyalty_promotions#1",
+      "bm25": [
+        "loyalty_promotions#1",
+        "loyalty_promotions#0",
+        "loyalty_promotions#2"
+      ],
+      "dense": [
+        "loyalty_promotions#1",
+        "loyalty_promotions#0",
+        "warranty_policy#0"
+      ],
+      "hybrid": [
+        "loyalty_promotions#1",
+        "loyalty_promotions#0",
+        "loyalty_promotions#2"
+      ]
+    }
+  ]
+}

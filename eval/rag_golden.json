@@ -1,0 +1,42 @@
+[
+  {
+    "id": "g01",
+    "question": "Bàn phím cơ KeyCraft được bảo hành mạch PCB và pin trong bao lâu?",
+    "gold_chunk": "warranty_policy#0"
+  },
+  {
+    "id": "g02",
+    "question": "Sản phẩm giảm giá xả kho FINAL-SALE có được đổi trả hay hoàn tiền không?",
+    "gold_chunk": "return_refund_policy#4"
+  },
+  {
+    "id": "g03",
+    "question": "Thời gian đổi trả hàng sau khi giao thành công là mấy ngày và cần giữ hộp không?",
+    "gold_chunk": "return_refund_policy#0"
+  },
+  {
+    "id": "g04",
+    "question": "Đơn hàng bao nhiêu tiền thì được miễn phí vận chuyển toàn quốc?",
+    "gold_chunk": "shipping_policy#2"
+  },
+  {
+    "id": "g05",
+    "question": "Switch Silent Tactile có phù hợp cho văn phòng ban đêm không?",
+    "gold_chunk": "switch_buying_guide#2"
+  },
+  {
+    "id": "g06",
+    "question": "Khách hàng thanh toán khi nhận hàng COD tối đa được bao nhiêu tiền?",
+    "gold_chunk": "payment_methods#0"
+  },
+  {
+    "id": "g07",
+    "question": "Làm sao kết nối bàn phím không dây qua Bluetooth bằng phím tắt?",
+    "gold_chunk": "faq_troubleshooting#0"
+  },
+  {
+    "id": "g08",
+    "question": "Thành viên KeyCraft Gold được ưu đãi giảm giá và bảo hành thế nào?",
+    "gold_chunk": "loyalty_promotions#1"
+  }
+]
