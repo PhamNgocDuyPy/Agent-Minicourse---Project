@@ -47,8 +47,12 @@ def run_return_eligibility_script(
     reference_date: str | None = None,
 ) -> dict[str, Any]:
     """Level 3: execute the deterministic eligibility script inside skills/return-refund/scripts/."""
-    script_path = SKILLS_DIR / "return-refund" / "scripts" / "check_return_eligibility.py"
-    spec = importlib.util.spec_from_file_location("check_return_eligibility", script_path)
+    script_path = (
+        SKILLS_DIR / "return-refund" / "scripts" / "check_return_eligibility.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "check_return_eligibility", script_path
+    )
     if spec is None or spec.loader is None:
         return {
             "eligible": False,

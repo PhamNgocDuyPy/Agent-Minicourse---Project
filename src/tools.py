@@ -237,9 +237,12 @@ def create_support_ticket(
     tickets_path = base / "tickets.json"
     tickets = _load_json(tickets_path, [])
 
-    idem_key = idempotency_key or hashlib.sha256(
-        f"{phone_clean}|{order_clean or ''}|{summary_clean.lower()}".encode("utf-8")
-    ).hexdigest()[:16]
+    idem_key = (
+        idempotency_key
+        or hashlib.sha256(
+            f"{phone_clean}|{order_clean or ''}|{summary_clean.lower()}".encode("utf-8")
+        ).hexdigest()[:16]
+    )
 
     for existing in tickets:
         if existing.get("idempotency_key") == idem_key:

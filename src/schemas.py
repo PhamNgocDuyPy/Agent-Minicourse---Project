@@ -78,7 +78,7 @@ class CreateTicketInput(BaseModel):
     )
     order_id: str | None = Field(
         default=None,
-        description="Mã đơn hàng liên quan nếu có (định dạng KCxxxx).",
+        description="Mã đơn hàng KeyCraft liên quan nếu có, dạng KC + 4 chữ số, ví dụ: KC1024.",
     )
     priority: Literal["low", "normal", "high"] = Field(
         default="normal",
@@ -140,7 +140,7 @@ def _invoke_llm(
         reply = call_llm(messages)
 
     if isinstance(reply, dict):
-        return reply.get("content") or ""
+        return reply.get("content", "")
     if isinstance(reply, str):
         return reply
     return str(reply)

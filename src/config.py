@@ -35,14 +35,29 @@ def get_llm_settings() -> dict[str, str | None]:
             or os.environ.get("OPENAI_BASE_URL")
             or DEFAULT_FITAI_BASE_URL
         )
-        return {"provider": "fitai", "model": model, "api_key": fitai_key, "base_url": base_url}
+        return {
+            "provider": "fitai",
+            "model": model,
+            "api_key": fitai_key,
+            "base_url": base_url,
+        }
 
     if openrouter_key:
         base_url = os.environ.get("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
-        return {"provider": "openrouter", "model": model, "api_key": openrouter_key, "base_url": base_url}
+        return {
+            "provider": "openrouter",
+            "model": model,
+            "api_key": openrouter_key,
+            "base_url": base_url,
+        }
 
     if openai_key:
         base_url = os.environ.get("OPENAI_BASE_URL")
-        return {"provider": "openai", "model": model, "api_key": openai_key, "base_url": base_url}
+        return {
+            "provider": "openai",
+            "model": model,
+            "api_key": openai_key,
+            "base_url": base_url,
+        }
 
     return {"provider": None, "model": model, "api_key": None, "base_url": None}

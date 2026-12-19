@@ -32,13 +32,27 @@ def verify_response(state: dict[str, Any]) -> tuple[bool, list[str]]:
 
     lowered = answer.lower()
     if refund_decision == "reject" and any(
-        phrase in lowered for phrase in ("đã duyệt hoàn tiền", "đã ghi nhận hoàn tiền", "hoàn tiền thành công")
+        phrase in lowered
+        for phrase in (
+            "đã duyệt hoàn tiền",
+            "đã ghi nhận hoàn tiền",
+            "hoàn tiền thành công",
+        )
     ):
-        issues.append("Mâu thuẫn: yêu cầu đã bị nhân viên từ chối nhưng câu trả lời lại báo đã duyệt hoàn tiền.")
+        issues.append(
+            "Mâu thuẫn: yêu cầu đã bị nhân viên từ chối nhưng câu trả lời lại báo đã duyệt hoàn tiền."
+        )
 
-    if eligibility and eligibility.get("eligible") is False and any(
-        phrase in lowered for phrase in ("đã ghi nhận hoàn tiền", "đủ điều kiện hoàn tiền")
+    if (
+        eligibility
+        and eligibility.get("eligible") is False
+        and any(
+            phrase in lowered
+            for phrase in ("đã ghi nhận hoàn tiền", "đủ điều kiện hoàn tiền")
+        )
     ):
-        issues.append("Sai chính sách: đơn hàng không đủ điều kiện hoàn tiền (vd: FINAL-SALE hoặc quá 7 ngày).")
+        issues.append(
+            "Sai chính sách: đơn hàng không đủ điều kiện hoàn tiền (vd: FINAL-SALE hoặc quá 7 ngày)."
+        )
 
     return len(issues) == 0, issues

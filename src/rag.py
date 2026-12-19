@@ -88,7 +88,9 @@ def load_chunks(docs_dir: Path | None = None) -> list[dict[str, str]]:
     return chunks
 
 
-def _bm25_scores(query: str, chunks: list[dict[str, str]], k1: float = 1.5, b: float = 0.75) -> list[float]:
+def _bm25_scores(
+    query: str, chunks: list[dict[str, str]], k1: float = 1.5, b: float = 0.75
+) -> list[float]:
     docs = [tokenize(c["text"]) for c in chunks]
     if not docs:
         return []
@@ -126,8 +128,7 @@ def _char_ngram_embed(text: str, dim: int = 256) -> list[float]:
 def _dense_scores(query: str, chunks: list[dict[str, str]]) -> list[float]:
     q_vec = _char_ngram_embed(query)
     return [
-        sum(a * b for a, b in zip(q_vec, _char_ngram_embed(c["text"])))
-        for c in chunks
+        sum(a * b for a, b in zip(q_vec, _char_ngram_embed(c["text"]))) for c in chunks
     ]
 
 
@@ -166,11 +167,15 @@ def search_docs(
     return [dict(corpus[idx]) for idx in order[:top_k]]
 
 
-def verify_citations(answer_text: str, retrieved_hits: list[dict[str, Any]]) -> tuple[bool, list[str]]:
+def verify_citations(
+    answer_text: str, retrieved_hits: list[dict[str, Any]]
+) -> tuple[bool, list[str]]:
     """Verify answer contains [doc#n] citations and every cited ID came from retrieved_hits."""
     cited = CITATION_PATTERN.findall(answer_text or "")
     if not cited:
-        return False, ["Thiếu trích dẫn nguồn dạng [doc#n] trong câu trả lời chính sách."]
+        return False, [
+            "Thiếu trích dẫn nguồn dạng [doc#n] trong câu trả lời chính sách."
+        ]
 
     valid_ids = {str(hit["id"]) for hit in retrieved_hits}
     invalid = [cid for cid in cited if cid not in valid_ids]

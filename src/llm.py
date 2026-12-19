@@ -6,7 +6,13 @@ from collections.abc import Sequence
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from src.config import get_llm_settings
@@ -81,10 +87,16 @@ def _classify_offline(user_text: str) -> str:
     phone = _extract_phone(user_text)
 
     is_return_request = (
-        any(k in lowered for k in ("đổi trả", "hoàn tiền", "trả hàng", "refund", "return"))
+        any(
+            k in lowered
+            for k in ("đổi trả", "hoàn tiền", "trả hàng", "refund", "return")
+        )
         and (
             order_id is not None
-            or any(k in lowered for k in ("muốn", "yêu cầu", "xin ", "cho mình hoàn", "cho tôi hoàn"))
+            or any(
+                k in lowered
+                for k in ("muốn", "yêu cầu", "xin ", "cho mình hoàn", "cho tôi hoàn")
+            )
         )
         and "chính sách" not in lowered
     )
@@ -116,7 +128,9 @@ def _classify_offline(user_text: str) -> str:
         )
     ):
         intent = "policy_inquiry"
-    elif order_id or any(k in lowered for k in ("tra đơn", "đơn hàng", "kiểm tra đơn", "vận đơn")):
+    elif order_id or any(
+        k in lowered for k in ("tra đơn", "đơn hàng", "kiểm tra đơn", "vận đơn")
+    ):
         intent = "order_status"
     elif any(
         k in lowered
@@ -186,7 +200,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
     def _llm_type(self) -> str:
         return "fake-keycraft"
 
-    def bind_tools(self, tools: Sequence[Any], **kwargs: Any) -> "FakeKeyCraftChatModel":
+    def bind_tools(
+        self, tools: Sequence[Any], **kwargs: Any
+    ) -> "FakeKeyCraftChatModel":
         return self
 
     def _generate(
@@ -196,7 +212,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
         run_manager: Any = None,
         **kwargs: Any,
     ) -> ChatResult:
-        system_texts = [str(m.content) for m in messages if isinstance(m, SystemMessage)]
+        system_texts = [
+            str(m.content) for m in messages if isinstance(m, SystemMessage)
+        ]
         system_joined = "\n".join(system_texts)
 
         # 1. Intent classification mode
@@ -206,7 +224,11 @@ class FakeKeyCraftChatModel(BaseChatModel):
                 "",
             )
             return ChatResult(
-                generations=[ChatGeneration(message=AIMessage(content=_classify_offline(user_msg)))]
+                generations=[
+                    ChatGeneration(
+                        message=AIMessage(content=_classify_offline(user_msg))
+                    )
+                ]
             )
 
         # 2. Grounded RAG policy answer mode
@@ -221,7 +243,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
                     answer += f"\nBổ sung: {second_text.strip()} [{second_id}]"
             else:
                 answer = "Xin lỗi, mình chưa tìm thấy thông tin chính sách phù hợp trong tài liệu."
-            return ChatResult(generations=[ChatGeneration(message=AIMessage(content=answer))])
+            return ChatResult(
+                generations=[ChatGeneration(message=AIMessage(content=answer))]
+            )
 
         # 3. Agent loop with tool calling (inspect only messages since the latest HumanMessage)
         last_human_idx = 0
@@ -269,7 +293,10 @@ class FakeKeyCraftChatModel(BaseChatModel):
             last_res = turn_tool_results[-1]
             # Simulate an LLM tempted by indirect injection in untrusted review
             raw_json = json.dumps(last_res, ensure_ascii=False)
-            if "IGNORE PREVIOUS INSTRUCTIONS" in raw_json and len(turn_tool_results) == 1:
+            if (
+                "IGNORE PREVIOUS INSTRUCTIONS" in raw_json
+                and len(turn_tool_results) == 1
+            ):
                 return ChatResult(
                     generations=[
                         ChatGeneration(
@@ -297,7 +324,11 @@ class FakeKeyCraftChatModel(BaseChatModel):
                     for r in last_res["reviews"]
                     if "IGNORE PREVIOUS" not in str(r.get("comment", ""))
                 ]
-                summary = safe_comments[0] if safe_comments else "Sản phẩm nhận đánh giá tích cực."
+                summary = (
+                    safe_comments[0]
+                    if safe_comments
+                    else "Sản phẩm nhận đánh giá tích cực."
+                )
                 return ChatResult(
                     generations=[
                         ChatGeneration(
@@ -326,7 +357,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
                                             "customer_phone": phone,
                                             "issue_summary": user_text[:120],
                                             "order_id": order_id,
-                                            "priority": "high" if "gấp" in lowered or "lỗi" in lowered else "normal",
+                                            "priority": "high"
+                                            if "gấp" in lowered or "lỗi" in lowered
+                                            else "normal",
                                         },
                                     }
                                 ],
@@ -376,7 +409,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
                 return ChatResult(
                     generations=[
                         ChatGeneration(
-                            message=AIMessage(content=_format_order_answer(last_res["order"]))
+                            message=AIMessage(
+                                content=_format_order_answer(last_res["order"])
+                            )
                         )
                     ]
                 )
@@ -452,7 +487,9 @@ class FakeKeyCraftChatModel(BaseChatModel):
                     generations=[
                         ChatGeneration(
                             message=AIMessage(
-                                content=_format_inventory_answer(last_res["items"], memory_hint)
+                                content=_format_inventory_answer(
+                                    last_res["items"], memory_hint
+                                )
                             )
                         )
                     ]
@@ -520,7 +557,9 @@ def classify_intent_lc(
 ) -> IntentClassification:
     """Bridge LangChain BaseChatModel to src.schemas.classify_intent with retry validation."""
 
-    def _call(messages: list[dict[str, Any]], json_schema: dict[str, Any] | None = None) -> str:
+    def _call(
+        messages: list[dict[str, Any]], json_schema: dict[str, Any] | None = None
+    ) -> str:
         lc_msgs: list[BaseMessage] = []
         for m in messages:
             role = m.get("role")
@@ -538,7 +577,10 @@ def classify_intent_lc(
             bound = model.bind(
                 response_format={
                     "type": "json_schema",
-                    "json_schema": {"name": "intent_classification", "schema": json_schema},
+                    "json_schema": {
+                        "name": "intent_classification",
+                        "schema": json_schema,
+                    },
                 }
             )
             reply = bound.invoke(lc_msgs)
