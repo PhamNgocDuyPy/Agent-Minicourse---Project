@@ -1,1 +1,21 @@
-{}
+{
+  "guest": {
+    "last_order_id": {
+      "value": "KC1020",
+      "source": "chat:cli-session",
+      "date": "2026-12-18"
+    },
+    "preferred_layout": {
+      "value": "75%",
+      "source": "chat:cli-session",
+      "date": "2026-12-18"
+    }
+  },
+  "0901112211": {
+    "phone": {
+      "value": "0901112211",
+      "source": "chat:cli-session",
+      "date": "2026-12-18"
+    }
+  }
+}
