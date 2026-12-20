@@ -358,38 +358,3 @@ TOOLS: dict[str, Any] = {
     "get_product_reviews": get_product_reviews,
     "create_support_ticket": create_support_ticket,
 }
-
-TOOL_SCHEMAS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "get_order_status",
-            "description": TOOL_PERMISSIONS["get_order_status"]["description"],
-            "parameters": OrderStatusInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_inventory",
-            "description": TOOL_PERMISSIONS["check_inventory"]["description"],
-            "parameters": InventoryCheckInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "get_product_reviews",
-            "description": TOOL_PERMISSIONS["get_product_reviews"]["description"],
-            "parameters": ProductReviewsInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "create_support_ticket",
-            "description": TOOL_PERMISSIONS["create_support_ticket"]["description"],
-            "parameters": CreateTicketInput.model_json_schema(),
-        },
-    },
-]

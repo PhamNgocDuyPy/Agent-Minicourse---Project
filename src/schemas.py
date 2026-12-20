@@ -140,7 +140,7 @@ def _invoke_llm(
         reply = call_llm(messages)
 
     if isinstance(reply, dict):
-        return reply.get("content", "")
+        return reply.get("content") or ""
     if isinstance(reply, str):
         return reply
     return str(reply)

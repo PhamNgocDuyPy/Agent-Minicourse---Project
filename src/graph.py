@@ -137,7 +137,7 @@ def build_helpdesk_graph(
                 idempotency_key=args.get("idempotency_key"),
                 data_dir=target_data_dir,
             )
-        return TOOLS[name](**args)
+        return TOOLS[name](**args)  # fallback
 
     def guard_input(state: HelpdeskState) -> dict[str, Any]:
         msg = str(state.get("user_message") or "")

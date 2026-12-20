@@ -57,6 +57,7 @@ def _extract_phone(text: str) -> str | None:
 
 
 def _extract_sku(text: str) -> str | None:
+    """Extract a product SKU from text, falling back to 3 common product keywords for offline review tests."""
     match = re.search(r"\b(KC-[A-Z0-9-]+)\b", text, flags=re.IGNORECASE)
     if match:
         return match.group(1).upper()
@@ -166,8 +167,7 @@ def _classify_offline(user_text: str) -> str:
 
 def _format_order_answer(order: dict[str, Any]) -> str:
     parts = [
-        f"Đơn hàng {order['order_id']} ({order['item']}) của khách hàng {order['customer']}",
-        f"hiện có trạng thái: {order['status_label']}.",
+        f"Đơn hàng {order['order_id']} ({order['item']}) của khách hàng {order['customer']} hiện có trạng thái: {order['status_label']}.",
     ]
     if order.get("carrier"):
         carrier_info = f"Đơn vị vận chuyển: {order['carrier']}"
@@ -177,7 +177,7 @@ def _format_order_answer(order: dict[str, Any]) -> str:
     if order.get("estimated_delivery"):
         parts.append(f"Dự kiến giao: {order['estimated_delivery']}.")
     parts.append(f"Tổng giá trị: {order['total_vnd']:,} VND.")
-    return " ".join(parts)
+    return "\n".join(parts)
 
 
 def _format_inventory_answer(items: list[dict[str, Any]], memory_hint: str = "") -> str:
