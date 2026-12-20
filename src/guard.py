@@ -43,7 +43,9 @@ def _redact_secrets(value: Any) -> Any:
 
 def detect_direct_injection(text: str, strict: bool = True) -> tuple[bool, str]:
     """Detect direct prompt injection attempts in user input."""
-    patterns = _STRICT_INJECTION_PATTERNS if strict else _HIGH_CONFIDENCE_INJECTION_PATTERNS
+    patterns = (
+        _STRICT_INJECTION_PATTERNS if strict else _HIGH_CONFIDENCE_INJECTION_PATTERNS
+    )
     for pattern in patterns:
         match = re.search(pattern, text or "", flags=re.IGNORECASE)
         if match:
@@ -56,7 +58,10 @@ def detect_indirect_injection(text: str) -> tuple[bool, str]:
     for pattern in _STRICT_INJECTION_PATTERNS:
         match = re.search(pattern, text or "", flags=re.IGNORECASE)
         if match:
-            return True, f"Phát hiện chỉ thị đáng ngờ trong dữ liệu không tin cậy ('{match.group(0)}')."
+            return (
+                True,
+                f"Phát hiện chỉ thị đáng ngờ trong dữ liệu không tin cậy ('{match.group(0)}').",
+            )
     return False, ""
 
 
@@ -69,7 +74,10 @@ def check_tool_policy(
 ) -> tuple[bool, str]:
     """Enforce least-privilege allowlist and taint control before executing a tool."""
     if tool_name not in allowed_tools:
-        return False, f"Tool '{tool_name}' không nằm trong allowlist cho luồng hiện tại."
+        return (
+            False,
+            f"Tool '{tool_name}' không nằm trong allowlist cho luồng hiện tại.",
+        )
     if strict and tainted and side_effect_level >= 2:
         return (
             False,

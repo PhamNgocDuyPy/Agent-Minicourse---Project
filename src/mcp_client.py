@@ -3,7 +3,6 @@
 import asyncio
 import json
 import sys
-from pathlib import Path
 from typing import Any
 
 from fastmcp import Client
@@ -29,7 +28,11 @@ async def _call_mcp_tool_async(tool_name: str, args: dict[str, Any]) -> dict[str
         if getattr(result, "content", None):
             text = result.content[0].text
             return json.loads(text)
-        return {"ok": False, "error": "MCP server returned empty response.", "hint": "Retry."}
+        return {
+            "ok": False,
+            "error": "MCP server returned empty response.",
+            "hint": "Retry.",
+        }
 
 
 async def _list_mcp_tools_async() -> list[str]:

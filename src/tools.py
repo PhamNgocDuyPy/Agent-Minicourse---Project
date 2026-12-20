@@ -237,9 +237,12 @@ def create_support_ticket(
     tickets_path = base / "tickets.json"
     tickets = _load_json(tickets_path, [])
 
-    idem_key = idempotency_key or hashlib.sha256(
-        f"{phone_clean}|{order_clean or ''}|{summary_clean.lower()}".encode("utf-8")
-    ).hexdigest()[:16]
+    idem_key = (
+        idempotency_key
+        or hashlib.sha256(
+            f"{phone_clean}|{order_clean or ''}|{summary_clean.lower()}".encode("utf-8")
+        ).hexdigest()[:16]
+    )
 
     for existing in tickets:
         if existing.get("idempotency_key") == idem_key:
@@ -264,6 +267,37 @@ def create_support_ticket(
     return {"ok": True, "idempotent_replay": False, "ticket": ticket}
 
 
+def _refund_idempotency_key(order_id: str, action: str = "refund") -> str:
+    """Compute a deterministic idempotency key from order_id and action (excluding reason)."""
+    order_clean = order_id.strip().upper()
+    action_clean = action.strip().lower() or "refund"
+    return hashlib.sha256(
+        f"{order_clean}|{action_clean}".encode("utf-8")
+    ).hexdigest()[:16]
+
+
+def find_existing_refund(
+    order_id: str,
+    action: str = "refund",
+    data_dir: Path | None = None,
+) -> dict[str, Any] | None:
+    """Return an existing refund record matching (order_id, action) if already recorded."""
+    order_clean = order_id.strip().upper()
+    action_clean = action.strip().lower() or "refund"
+    idem_key = _refund_idempotency_key(order_clean, action_clean)
+    base = data_dir or DATA_DIR
+    refunds = _load_json(base / "refunds.json", [])
+    for existing in refunds:
+        if existing.get("idempotency_key") == idem_key:
+            return existing
+        if (
+            str(existing.get("order_id") or "").strip().upper() == order_clean
+            and str(existing.get("action") or "refund").strip().lower() == action_clean
+        ):
+            return existing
+    return None
+
+
 def record_refund_request(
     order_id: str,
     reason: str,
@@ -277,23 +311,26 @@ def record_refund_request(
         return order_lookup
 
     order = order_lookup["order"]
+    action_clean = action.strip().lower() or "refund"
     base = data_dir or DATA_DIR
     refunds_path = base / "refunds.json"
     refunds = _load_json(refunds_path, [])
 
-    idem_key = hashlib.sha256(
-        f"{order['order_id']}|{action}|{reason.strip().lower()}".encode("utf-8")
-    ).hexdigest()[:16]
-    for existing in refunds:
-        if existing.get("idempotency_key") == idem_key:
-            return {"ok": True, "idempotent_replay": True, "refund": existing}
+    idem_key = _refund_idempotency_key(order["order_id"], action_clean)
+    existing = find_existing_refund(
+        order["order_id"],
+        action=action_clean,
+        data_dir=data_dir,
+    )
+    if existing is not None:
+        return {"ok": True, "idempotent_replay": True, "refund": existing}
 
     record = {
         "refund_id": f"RF-{len(refunds) + 1:04d}",
         "order_id": order["order_id"],
         "customer": order["customer"],
         "amount_vnd": order["total_vnd"],
-        "action": action,
+        "action": action_clean,
         "reason": reason.strip(),
         "approved_by": approved_by,
         "status": "approved_recorded",
@@ -355,38 +392,3 @@ TOOLS: dict[str, Any] = {
     "get_product_reviews": get_product_reviews,
     "create_support_ticket": create_support_ticket,
 }
-
-TOOL_SCHEMAS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "get_order_status",
-            "description": TOOL_PERMISSIONS["get_order_status"]["description"],
-            "parameters": OrderStatusInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_inventory",
-            "description": TOOL_PERMISSIONS["check_inventory"]["description"],
-            "parameters": InventoryCheckInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "get_product_reviews",
-            "description": TOOL_PERMISSIONS["get_product_reviews"]["description"],
-            "parameters": ProductReviewsInput.model_json_schema(),
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "create_support_ticket",
-            "description": TOOL_PERMISSIONS["create_support_ticket"]["description"],
-            "parameters": CreateTicketInput.model_json_schema(),
-        },
-    },
-]

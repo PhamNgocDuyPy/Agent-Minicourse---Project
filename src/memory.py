@@ -134,7 +134,9 @@ def compact_messages(
         {
             match.upper()
             for m in old
-            for match in re.findall(r"\bKC\d{4}\b", str(m.get("content") or ""), flags=re.IGNORECASE)
+            for match in re.findall(
+                r"\bKC\d{4}\b", str(m.get("content") or ""), flags=re.IGNORECASE
+            )
         }
     )
     checkpoint = {
