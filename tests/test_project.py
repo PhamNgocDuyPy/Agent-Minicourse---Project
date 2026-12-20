@@ -13,7 +13,12 @@ from src.mcp_client import call_mcp_tool, list_mcp_tools
 from src.memory import CustomerMemory
 from src.rag import verify_citations
 from src.schemas import IntentClassification, classify_intent
-from src.tools import check_inventory, create_support_ticket, get_order_status
+from src.tools import (
+    check_inventory,
+    create_support_ticket,
+    get_order_status,
+    record_refund_request,
+)
 from src.verifier import verify_response
 
 
@@ -154,6 +159,39 @@ def test_feature5_and_7_return_skill_and_hitl_approval(sandbox_dir: Path):
     assert done_approve["stop_reason"] == "completed"
     refunds = json.loads((sandbox_dir / "refunds.json").read_text(encoding="utf-8"))
     assert len(refunds) == 1 and refunds[0]["order_id"] == "KC1021"
+
+    # Second refund request for the same order with different wording skips interrupt()
+    replay_turn = run_turn(
+        app,
+        "Tôi muốn hoàn tiền đơn KC1021 vì không hợp tay",
+        thread_id="hitl-approve-replay",
+    )
+    assert "__interrupt__" not in replay_turn
+    assert replay_turn["stop_reason"] == "completed"
+    assert refunds[0]["refund_id"] in replay_turn["final_answer"]
+    assert len(json.loads((sandbox_dir / "refunds.json").read_text(encoding="utf-8"))) == 1
+
+
+def test_refund_idempotency_ignores_reason(sandbox_dir: Path):
+    r1 = record_refund_request(
+        "KC1021",
+        reason="Sản phẩm bị lỗi switch",
+        approved_by="staff_reviewer",
+        action="refund",
+        data_dir=sandbox_dir,
+    )
+    r2 = record_refund_request(
+        "KC1021",
+        reason="Khách đổi ý muốn hoàn tiền",
+        approved_by="staff_reviewer",
+        action="refund",
+        data_dir=sandbox_dir,
+    )
+    assert r1["ok"] is True and r1["idempotent_replay"] is False
+    assert r2["ok"] is True and r2["idempotent_replay"] is True
+    assert r1["refund"]["refund_id"] == r2["refund"]["refund_id"]
+    refunds = json.loads((sandbox_dir / "refunds.json").read_text(encoding="utf-8"))
+    assert len(refunds) == 1
 
 
 def test_feature6_rag_citations_and_golden_recall(sandbox_dir: Path):

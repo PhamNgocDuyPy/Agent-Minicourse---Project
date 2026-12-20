@@ -32,6 +32,7 @@ from src.tools import (
     LANGCHAIN_TOOLS,
     TOOL_PERMISSIONS,
     TOOLS,
+    find_existing_refund,
     get_order_status,
     record_refund_request,
 )
@@ -591,6 +592,36 @@ def build_helpdesk_graph(
         thread_id = str(state.get("thread_id") or "default")
         customer_id = str(state.get("customer_id") or "guest")
         trace = list(state.get("trace") or [])
+
+        existing_refund = find_existing_refund(
+            order_id,
+            action="refund",
+            data_dir=target_data_dir,
+        )
+        if existing_refund is not None:
+            amount = existing_refund.get("amount_vnd", 0)
+            refund_id = existing_refund.get("refund_id")
+            audit.log(
+                thread_id=thread_id,
+                customer_id=customer_id,
+                tool="record_refund_request",
+                args={"order_id": order_id, "decision": "idempotent_replay"},
+                side_effect_level=3,
+                tainted=False,
+                allowed=True,
+                result_ok=True,
+            )
+            trace.append(f"[HITL] Idempotent replay -> existing {refund_id}")
+            return {
+                "refund_decision": "approve",
+                "refund_record": existing_refund,
+                "draft_answer": (
+                    f"Yêu cầu hoàn tiền cho đơn {order_id} ({amount:,} VND) đã được phê duyệt và ghi nhận trước đó "
+                    f"với mã {refund_id}. Tiền hoàn đang được xử lý trong 3-5 ngày làm việc."
+                ),
+                "stop_reason": "completed",
+                "trace": trace,
+            }
 
         order_res = _run_tool("get_order_status", {"order_id": order_id})
         amount = order_res.get("order", {}).get("total_vnd", 0)
